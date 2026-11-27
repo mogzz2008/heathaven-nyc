@@ -1,0 +1,9 @@
+node_modules/
+video/work/
+video/norm/
+video/*.webm
+video/last-frame.png
+video/frames/
+*.log
+.DS_Store
+video/heathaven-demo.mp4

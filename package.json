@@ -1,0 +1,22 @@
+{
+  "name": "heathaven-nyc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HeatHaven NYC: official neighborhood heat vulnerability, a personal safety plan, and the nearest places to cool down.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "node tools/build-data.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "lint": "eslint . --max-warnings=0",
+    "serve": "node tools/serve.mjs",
+    "qa:browser": "node tools/qa-browser.mjs",
+    "check": "npm run lint && npm test && npm run qa:browser"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "puppeteer-core": "^24.43.1"
+  }
+}

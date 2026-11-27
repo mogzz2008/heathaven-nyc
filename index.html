@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HeatHaven NYC shows your neighborhood’s official heat vulnerability, a personal safety plan, and the nearest places to cool down.">
+  <title>HeatHaven NYC — official heat risk, a plan, and a cool place to go</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="brand">
+      <img src="icon.svg" width="44" height="44" alt="">
+      <div>
+        <p class="logo">HeatHaven</p>
+        <p class="tag">Official NYC heat risk. A personal plan. A cool place to go.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="weather-pill" class="pill" role="status">Looking up the live forecast…</div>
+      <button type="button" id="mute-btn" aria-pressed="false" title="Toggle sound (M)">Sound on</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="search-wrap" aria-label="Find a neighborhood">
+      <label for="q">Find a ZIP code or neighborhood</label>
+      <div class="search-row">
+        <input id="q" type="search" autocomplete="off" placeholder="Try Elmhurst or 11373" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+        <button type="button" id="geo-btn">Use my location</button>
+      </div>
+      <ul id="suggest" hidden role="listbox"></ul>
+    </section>
+
+    <div class="hero-grid">
+      <article class="panel score-panel" aria-live="polite">
+        <p class="kicker" id="place-kicker">Queens · ZIP 11373</p>
+        <h1 class="place-title" id="place-title">Elmhurst</h1>
+        <p class="subhead" id="place-sub">The city’s official Heat Vulnerability Index for this neighborhood.</p>
+        <div class="score-row">
+          <div class="hvi-dial gauge" id="hvi-dial" aria-hidden="false">
+            <svg viewBox="0 0 120 120">
+              <g fill="none" stroke-width="9" stroke-linecap="round" id="dial-arcs"></g>
+              <circle id="dial-bead" cx="60" cy="18" r="6.5" fill="#fff6ea"></circle>
+            </svg>
+            <div class="dial-label">
+              <strong id="hvi-number">–</strong>
+              <span>of 5</span>
+            </div>
+          </div>
+          <div class="score-copy">
+            <h3 id="hvi-title">Medium risk</h3>
+            <p id="hvi-blurb"></p>
+            <p class="note-diff" id="hvi-note" hidden></p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric gauge" id="metric-temp">
+            <span>Summer surface temp</span>
+            <b id="val-temp">–</b>
+            <small id="cmp-temp"></small>
+            <div class="bar"><i id="bar-temp"></i></div>
+          </div>
+          <div class="metric gauge" id="metric-ac">
+            <span>Households with AC</span>
+            <b id="val-ac">–</b>
+            <small id="cmp-ac"></small>
+            <div class="bar"><i id="bar-ac"></i></div>
+          </div>
+          <div class="metric gauge" id="metric-green">
+            <span>Green space</span>
+            <b id="val-green">–</b>
+            <small id="cmp-green"></small>
+            <div class="bar"><i id="bar-green"></i></div>
+          </div>
+          <div class="metric gauge" id="metric-income">
+            <span>Median household income</span>
+            <b id="val-income">–</b>
+            <small id="cmp-income"></small>
+            <div class="bar"><i id="bar-income"></i></div>
+          </div>
+        </div>
+        <div class="related" id="related" aria-label="Other neighborhoods in this ZIP"></div>
+      </article>
+
+      <article class="panel map-panel">
+        <p class="kicker">Citywide Heat Vulnerability Index</p>
+        <div class="map-frame">
+          <canvas id="map" role="img" aria-label="Map of New York City neighborhoods colored by official heat vulnerability"></canvas>
+          <div id="map-tip" hidden></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </article>
+    </div>
+
+    <section class="panel places-panel" id="places">
+      <div class="places-head">
+        <div>
+          <p class="kicker">Year-round cool places</p>
+          <h2 class="place-title" style="font-size:2rem">Go somewhere cool</h2>
+          <p class="subhead" id="places-sub">Libraries, recreation centers, and official city pools, ranked by walking distance.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter cool places">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="library">Libraries</button>
+          <button type="button" data-filter="recreation">Rec centers</button>
+          <button type="button" data-filter="pool">Pools</button>
+          <button type="button" data-filter="open">Open now</button>
+          <button type="button" data-filter="accessible">Fully accessible</button>
+        </div>
+      </div>
+      <div class="place-list" id="place-list"></div>
+    </section>
+
+    <section class="plan-grid" id="plan">
+      <article class="panel">
+        <div class="plan-head">
+          <div>
+            <p class="kicker">Personal plan</p>
+            <h2 class="place-title" style="font-size:2rem">Who are we planning for?</h2>
+            <p class="subhead">Official neighborhood risk stays as published. These questions add a planning layer from CDC and city heat guidance.</p>
+          </div>
+        </div>
+        <div class="factors" id="factors"></div>
+      </article>
+      <article class="panel plan-result" id="plan-result">
+        <p class="kicker">Your heat-care plan</p>
+        <h3 id="plan-title">Make a plan</h3>
+        <p id="plan-blurb"></p>
+        <p id="plan-math" class="subhead"></p>
+        <ol id="plan-steps"></ol>
+        <div class="buddy-card" id="buddy-card">
+          <p class="kicker">Buddy card</p>
+          <h3>Please look in on <span id="buddy-name">me</span></h3>
+          <p id="buddy-when">when a heat advisory is in effect, or when it is 90 degrees or hotter.</p>
+          <label for="buddy-input">Name on the card</label>
+          <input id="buddy-input" maxlength="48" placeholder="A neighbor, parent, or coworker">
+          <p id="buddy-place"></p>
+          <div class="signs">
+            <div>
+              <strong>Heat exhaustion</strong>
+              <ul id="exh-signs"></ul>
+            </div>
+            <div>
+              <strong>Heat stroke — call 911</strong>
+              <ul id="stroke-signs"></ul>
+            </div>
+          </div>
+          <button type="button" id="print-card">Print this card</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p><strong>HeatHaven is a planning tool, not a medical diagnosis, and not a substitute for 911.</strong> Official cooling centers are activated during a heat emergency — call 311 or visit the city’s <a href="https://finder.nyc.gov/coolingcenters/" target="_blank" rel="noopener">Cool Options</a> page. Neighborhood scores come from the NYC Department of Health Heat Vulnerability Index (1 is lowest risk, 5 is highest). A lower score does not mean no risk.</p>
+    <p>Sources, retrieved November 27, 2026:</p>
+    <ul id="source-list"></ul>
+    <p>Built for Code for Change 2026. MIT licensed.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "In New York City, more people die from heat than from all other natural disasters combined. That risk is not shared equally. HeatHaven shows your official neighborhood score, and what to do about it."
+    },
+    {
+      "id": "s2",
+      "text": "Start in Elmhurst, Queens, zip code one one three seven three. The city's Heat Vulnerability Index gives this neighborhood a three out of five — medium risk. Summer surface temperature is 87.7 degrees Fahrenheit. Ninety-five percent of households have air conditioning, but green space is only 20 percent, below the city median."
+    },
+    {
+      "id": "s3",
+      "text": "Boundaries matter. Search for Corona, next door, and the neighborhood itself is still a three — but zip code one one three six eight, as a whole, is official index four. HeatHaven shows both numbers, honestly."
+    },
+    {
+      "id": "s4",
+      "text": "When it's hot, go somewhere cool. The nearest air-conditioned place is Elmhurst Library, at 86-07 Broadway — about a two minute walk. Lost Battalion Hall Recreation Center is seventeen minutes away. During a heat emergency, official cooling centers open too. Just call three one one."
+    },
+    {
+      "id": "s5",
+      "text": "Now make it personal. If someone is 65 or older, has no working air conditioning, and lives alone, the official index stays a three, but the care plan jumps to highest care. On hot days, go to that library. Drink water. And give a buddy card to someone you trust, so they look in at least twice a day."
+    },
+    {
+      "id": "s6",
+      "text": "HeatHaven is a free, static web app built on official New York City health and facilities data. No account. No backend. Just a plan you can use before the next heat wave."
+    }
+  ]
+}
