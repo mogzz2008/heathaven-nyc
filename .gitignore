@@ -7,3 +7,6 @@ video/frames/
 *.log
 .DS_Store
 video/heathaven-demo.mp4
+
+# local video QA extracts
+video/frames-qa/

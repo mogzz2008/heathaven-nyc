@@ -480,3 +480,9 @@ body.demo main { padding: 4px 22px 32px; }
 body.demo .map-frame { height: 420px; }
 body.demo .search-wrap { margin: 6px 0 14px; }
 body.demo #q { padding: 12px 16px; }
+
+body.demo #q::selection,
+body.demo #q::-moz-selection {
+  background: transparent;
+  color: inherit;
+}

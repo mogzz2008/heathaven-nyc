@@ -414,6 +414,14 @@ function renderSuggestions(query) {
   els.q.setAttribute('aria-expanded', 'true');
 }
 
+function blurSearch() {
+  els.suggest.hidden = true;
+  els.q.setAttribute('aria-expanded', 'false');
+  els.q.setSelectionRange(0, 0);
+  els.q.blur();
+  window.getSelection()?.removeAllRanges();
+}
+
 function chooseHit(hit) {
   els.suggest.hidden = true;
   els.q.setAttribute('aria-expanded', 'false');
@@ -429,6 +437,7 @@ function chooseHit(hit) {
       origin: { lat: hit.nta.lat, lon: hit.nta.lon, label: hit.nta.name },
     });
   }
+  blurSearch();
 }
 
 function syncMute() {
